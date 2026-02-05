@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ff9ecf, #ffd6e8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.card {
+  width: 90%;
+  max-width: 420px;
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  position: relative;
+}
+
+h1 {
+  font-weight: 500;
+  color: #ff2f7a;
+}
+
+button {
+  padding: 12px 22px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 8px;
+  background: #ff2f7a;
+  color: white;
+  transition: 0.3s;
+}
+
+button:hover { transform: scale(1.1); }
+
+#no {
+  background: black;
+  position: absolute;
+}
+
+.page { display: none; }
+.active { display: block; }
+
+.ring {
+  font-size: 60px;
+  cursor: pointer;
+  margin: 15px 0;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {transform: scale(1);}
+  50% {transform: scale(1.2);}
+  100% {transform: scale(1);}
+}
+
+.letter {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #444;
+  margin-top: 10px;
+  white-space: pre-line;
+  text-align: left;
+}
+
+.heart {
+  position: absolute;
+  color: #ff2f7a;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(100vh);}
+  100% {transform: translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<!-- PAGE 1 -->
+<div id="p1" class="page active">
+<h1>Will u be my Valentine kitu 💗</h1>
+<button onclick="yes()">Yes</button>
+<button id="no">No</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="p2" class="page">
+<h1>You said YES 💖</h1>
+<p>Click the ring</p>
+<div class="ring" onclick="proposal()">💍</div>
+</div>
+
+<!-- PAGE 3 -->
+<div id="p3" class="page">
+<h1>Just this for you</h1>
+<div class="letter" id="letter"></div>
+</div>
+
+</div>
+
+<script>
+const name = "kitu";
+
+const text = `I can’t explain how much I miss you whenever you’re gone. Even when we don’t talk for a while, you’re still the only thing running in my head. I keep thinking about you randomly and smiling like an idiot.
+
+You’re honestly my happiness. Talking to you fixes my mood without you even trying. I just want to do everything with you — the small things, the boring days, the fun moments — all of it. As long as it’s with you, it feels special.
+
+I want you to be happy with me. I want to be the person you feel safe with and the one you always come back to. Distance is annoying, but it also shows me how real this is. No matter how far you are, you’re always close to me.
+
+And I swear… I love you more than I can ever say in words ❤️`;
+
+let i = 0;
+function type(){
+  if(i<text.length){
+    document.getElementById("letter").innerHTML += text[i];
+    i++;
+    setTimeout(type,35);
+  }
+}
+
+function yes(){ switchPage(2); }
+function proposal(){ switchPage(3); type(); }
+
+function switchPage(n){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("p"+n).classList.add("active");
+}
+
+const no=document.getElementById("no");
+no.addEventListener("mouseover",()=>{
+  no.style.left=Math.random()*250+"px";
+  no.style.top=Math.random()*150+"px";
+});
+
+/* subtle hearts */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+},1000);
+</script>
+
+</body>
+</html>
